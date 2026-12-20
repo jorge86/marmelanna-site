@@ -551,9 +551,18 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid;
   gap: var(--gap);
 }
-@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
-/* Με τέσσερα προϊόντα το 2x2 διαβάζεται καλύτερα από 3+1, και οι ετικέτες
-   μένουν αρκετά μεγάλες ώστε να ξεχωρίζει η ποικιλία. */
+@media (min-width: 40rem) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  /* Δύο στήλες και όχι τρεις: οι ετικέτες μένουν αρκετά μεγάλες ώστε να
+     διαβάζεται η ποικιλία. Σε μονό πλήθος προϊόντων η τελευταία κάρτα θα
+     έμενε μόνη της στα αριστερά — την κεντράρουμε, ώστε ο κατάλογος να
+     δουλεύει με όσα προϊόντα κι αν έχει η εποχή. */
+  .cards > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - var(--gap) / 2);
+    margin-inline: auto;
+  }
+}
 
 .card {
   background: var(--paper-card);
@@ -718,7 +727,16 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid;
   gap: var(--gap);
 }
-@media (min-width: 52rem) { .pairings { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 52rem) {
+  .pairings { grid-template-columns: repeat(2, 1fr); }
+  /* Ίδια λογική με τις κάρτες προϊόντων: σε μονό πλήθος η τελευταία
+     κεντράρεται αντί να μείνει μόνη της στα αριστερά. */
+  .pairings > .pairing:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - var(--gap) / 2);
+    margin-inline: auto;
+  }
+}
 
 .pairing {
   background: var(--paper-card);
