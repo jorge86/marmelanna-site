@@ -610,7 +610,15 @@ img { max-width: 100%; height: auto; display: block; }
 .badge--production { color: var(--olive); background: rgba(76, 90, 57, 0.09); }
 .badge--limited    { color: var(--coral); background: rgba(185, 106, 87, 0.1); }
 .badge--expected   { color: var(--ink-faint); background: transparent; }
-.badge--finished   { color: var(--ink-faint); background: transparent; opacity: 0.8; }
+/* Δύο ονόματα, ίδια εμφάνιση, ΟΧΙ ίδιο νόημα: το finished λέει ότι τελείωσε η
+   εποχή (είναι για τη σελίδα των εποχών), το soldout ότι τελείωσαν τα βάζα
+   (είναι για την κάρτα προϊόντος). Ένα προϊόν μπορεί να έχει τελειωμένη
+   συγκομιδή και να υπάρχει ακόμα, ή να έχει εξαντληθεί μέσα στην εποχή του.
+   Μην τα ενώσεις σε ένα: η διάκριση είναι το μόνο που κρατάει τη δήλωση
+   ακριβή. Αν κάποτε θελήσεις το «εξαντλήθηκε» να ξεχωρίζει οπτικά, άλλαξε
+   μόνο τη δεύτερη γραμμή. */
+.badge--finished,
+.badge--soldout    { color: var(--ink-faint); background: transparent; opacity: 0.8; }
 
 /* --------------------------------------------------------------------------
    11. ΣΥΝΔΕΣΜΟΣ-ΔΡΑΣΗΣ (διακριτικός, όχι κουμπί e-shop)

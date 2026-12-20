@@ -219,7 +219,8 @@
            Ένα <li class="card"> ανά προϊόν. Για νέο προϊόν: αντίγραψε ένα ολόκληρο
            <li>…</li> και άλλαξε τίτλο, ποικιλία, περιγραφή, badge και την εικόνα
            ετικέτας. Οι ετικέτες φτιάχνονται από τα PNG του ../etiketes/ — δες README.
-           Badge classes: badge--production | badge--limited | badge--expected | badge--finished
+           Badge classes: badge--production | badge--limited | badge--expected | badge--soldout
+           (το badge--finished «Η παραγωγή ολοκληρώθηκε» είναι για τις εποχές, όχι για κάρτα)
            Δες README → «Πώς προσθέτω προϊόν». -->
       <ul class="cards">
         <li class="card">
@@ -232,7 +233,12 @@
           <!-- TODO: επιβεβαίωσε ή συμπλήρωσε την περιγραφή της ποικιλίας -->
           <p class="card__text">Ποικιλία αχλαδιού από το Καρνέσι. Καλοκαιρινή συγκομιδή.</p>
           <p class="card__meta">
-            <span class="badge badge--limited">Περιορισμένη διαθεσιμότητα</span>
+            <!-- Εξαντλήθηκε (Δεκέμβριος 2026). Η κάρτα μένει στη σελίδα: η
+                 ποικιλία είναι μέρος του καταλόγου και επιστρέφει με την
+                 επόμενη συγκομιδή — γύρνα το badge σε badge--limited ή
+                 badge--production τότε. ΟΧΙ badge--finished εδώ: αυτό μιλάει
+                 για την εποχή, όχι για το απόθεμα. -->
+            <span class="badge badge--soldout">Εξαντλήθηκε</span>
             <span>400 g</span>
           </p>
         </li>
